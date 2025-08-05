@@ -1,0 +1,182 @@
+@use '../assets//scss/colors' as *;
+
+.box-wrapper,
+.box,
+.box--upper,
+.box--lower {
+	position: relative;
+}
+
+.box {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+
+	&::before,
+	&::after,
+	&__shadow,
+	&__content,
+	&--upper--flip,
+	&--lower--flip {
+		position: absolute;
+	}
+
+	&::before,
+	&::after,
+	&__shadow {
+		background-color: $blackish-blue;
+	}
+
+	&::before,
+	&::after {
+		content: '';
+		width: 6px;
+		height: 6px;
+		top: 50%;
+		transform: translateY(-50%);
+		border-radius: 50%;
+		z-index: 2;
+	}
+
+	&::before {
+		left: -3px;
+	}
+
+	&::after {
+		right: -3px;
+	}
+
+	&--upper,
+	&--lower {
+		width: 70px;
+		height: 32px;
+		background-color: $dark-blue;
+		color: $soft-red;
+		overflow: hidden;
+	}
+
+	&--upper {
+		border-radius: 4px 4px 0 0;
+		filter: brightness(0.8);
+
+		&--flip {
+			top: 0;
+			left: 0;
+			transform-origin: bottom;
+			animation: flip-top 1.3s linear;
+		}
+	}
+
+	&--lower {
+		border-radius: 0 0 4px 4px;
+
+		&--flip {
+			bottom: 0;
+			left: 0;
+			transform-origin: top;
+			animation: flip-bottom 1.3s linear;
+		}
+	}
+
+	&__content {
+		left: 50%;
+		transform: translate(-50%, -50%);
+		font-size: 2.8rem;
+		line-height: 2rem;
+
+		&--upper {
+			bottom: -28px;
+		}
+
+		&--lower {
+			top: 0;
+		}
+	}
+
+	&__unit {
+		margin-top: 2em;
+		color: $grayish-blue;
+		font-size: 0.55em;
+		letter-spacing: 3px;
+	}
+
+	&__shadow {
+		width: 100%;
+		height: 30px;
+		bottom: -5px;
+		left: 0;
+		border-radius: 8px;
+		z-index: -1;
+	}
+}
+
+@keyframes flip-top {
+	0% {
+		transform: rotateX(0deg);
+	}
+
+	50%,
+	100% {
+		transform: rotateX(-90deg);
+	}
+}
+
+@keyframes flip-bottom {
+	0%,
+	50% {
+		transform: rotateX(90deg);
+	}
+
+	100% {
+		transform: rotateX(0deg);
+	}
+}
+
+@media (width >= 40rem) {
+	.box {
+		&::before,
+		&::after {
+			width: 12px;
+			height: 12px;
+		}
+
+		&::before {
+			left: -6px;
+		}
+
+		&::after {
+			right: -6px;
+		}
+
+		&--upper,
+		&--lower {
+			width: 140px;
+			height: 70px;
+		}
+
+		&--upper {
+			border-radius: 8px 8px 0 0;
+		}
+
+		&--lower {
+			border-radius: 0 0 8px 8px;
+		}
+
+		&__content {
+			font-size: 5.8rem;
+		}
+
+		&__unit {
+			margin-top: 1.5em;
+			font-size: 1rem;
+			letter-spacing: 5px;
+		}
+
+		&__shadow {
+			bottom: -9px;
+			left: 0;
+			border-radius: 8px;
+			z-index: -1;
+		}
+	}
+}

@@ -1,0 +1,57 @@
+@use '../assets/scss/colors' as *;
+
+footer,
+.social-icons {
+	position: absolute;
+}
+
+footer {
+	height: 197px;
+	width: 100%;
+	bottom: 0;
+	left: 0;
+	background-repeat: no-repeat;
+	background-position: right 18% bottom 0;
+	background-image: url(../assets/images/pattern-hills.svg);
+}
+
+.social-icons {
+	display: flex;
+	gap: 2.3em;
+	bottom: 0;
+	margin-bottom: 5em;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+@media (width >= 64rem) {
+	footer {
+		min-width: 100vh;
+		background-position: left 30% bottom 0;
+		background-size: cover;
+		background-repeat: repeat-x;
+	}
+
+	.social-icon {
+		svg path {
+			transition: fill 0.5s ease;
+		}
+	}
+
+	.social-icon:hover {
+		svg path {
+			fill: $soft-red;
+		}
+	}
+}
+
+@media (width > 90rem) {
+	footer {
+		min-height: 300px;
+		bottom: -80px;
+	}
+
+	.social-icons {
+		margin-bottom: 150px;
+	}
+}
